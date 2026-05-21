@@ -3,6 +3,7 @@
 import { useState, useEffect, useCallback } from "react"
 import { useParams, useRouter } from "next/navigation"
 import Link from "next/link"
+import { SignButton } from "./_components/sign-button"
 
 interface Document {
   id: string
@@ -100,13 +101,7 @@ export default function DocumentDetailPage() {
             </svg>
           </Link>
           <h1 className="text-xl font-semibold text-gray-900">{document.name}</h1>
-          <span className={`rounded-full px-2 py-0.5 text-xs font-medium ${
-            document.signStatus === "signed"
-              ? "bg-green-100 text-green-700"
-              : "bg-yellow-100 text-yellow-700"
-          }`}>
-            {document.signStatus === "signed" ? "已签署" : "待签署"}
-          </span>
+          <SignButton documentId={document.id} signStatus={document.signStatus} />
         </div>
         <div className="flex gap-2">
           {editing ? (

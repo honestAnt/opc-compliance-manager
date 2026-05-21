@@ -30,30 +30,30 @@
     },
     "phase3": {
       "name": "公司治理自动化 - 文书生成与日历",
-      "status": "in_progress",
+      "status": "completed",
       "tasks": {
         "3.1": { "name": "文书类型列表和选择页面", "status": "completed" },
         "3.2": { "name": "文书生成引擎 (Server Actions)", "status": "completed" },
         "3.3": { "name": "文书预览和在线编辑页面", "status": "completed" },
         "3.4": { "name": "文书列表和管理页面", "status": "completed" },
         "3.5": { "name": "公司治理日历页面", "status": "completed" },
-        "3.6": { "name": "电子签名集成 (法大大 API)", "status": "pending" }
+        "3.6": { "name": "电子签名集成 (法大大 API)", "status": "completed" }
       }
     },
     "phase4": {
       "name": "法律风险体检 - 检测、仪表盘、报告",
-      "status": "in_progress",
+      "status": "completed",
       "tasks": {
         "4.1": { "name": "风险体检问卷和评分算法", "status": "completed" },
         "4.2": { "name": "风险仪表盘页面 (/risk/dashboard)", "status": "completed" },
         "4.3": { "name": "风险报告生成 (PDF)", "status": "completed" },
         "4.4": { "name": "财产混同专项检测", "status": "completed" },
-        "4.5": { "name": "实时风险预警系统", "status": "pending" }
+        "4.5": { "name": "实时风险预警系统", "status": "completed" }
       }
     },
     "phase5": {
       "name": "工商税务与电子档案",
-      "status": "in_progress",
+      "status": "completed",
       "tasks": {
         "5.1": { "name": "首页仪表盘 (/dashboard)", "status": "completed" },
         "5.2": { "name": "工商年报管理页面", "status": "completed" },
@@ -72,27 +72,38 @@
     },
     {
       "date": "2026-05-21",
-      "summary": "会话继续(第二次)：评估项目状态，修复配置，完成 Phase 1 全部任务",
+      "summary": "修复 Prisma 7.x 客户端初始化，完成 Phase 1 全部任务",
       "completedTasks": [
         "修复 .env DATABASE_URL",
-        "运行 prisma db push 同步数据库",
-        "安装 @prisma/adapter-pg 并修复 Prisma 7.x 客户端初始化",
-        "验证 /login, /register 页面渲染正常，零错误"
+        "运行 prisma db push",
+        "安装 @prisma/adapter-pg",
+        "验证登录/注册页面"
       ],
-      "notes": "Prisma 7.x 需要使用驱动适配器 (@prisma/adapter-pg) 初始化客户端，不能用空构造函数。Phase 1 全部完成，项目可正常启动运行。"
+      "notes": "Prisma 7.x 需要使用驱动适配器 (@prisma/adapter-pg) 初始化客户端。"
     },
     {
       "date": "2026-05-21",
-      "summary": "会话继续(第三次)：Phase 2 端到端测试修复 + Phase 3.3 文书预览编辑 + Phase 4.3 PDF 报告生成",
+      "summary": "Phase 2 端到端测试修复 + Phase 3.3 文书预览编辑 + Phase 4.3 PDF 报告生成",
       "completedTasks": [
-        "修复注册 API 标记验证码导致登录失败的问题",
-        "端到端测试：注册→发送验证码→自动登录→公司录入→风险体检→报告生成",
-        "创建文书详情/编辑页面 (/governance/documents/[id])",
-        "创建文书 API GET/PUT 路由",
-        "修复文书生成器 companyId 为空的问题",
-        "安装 jspdf 并实现风险报告 PDF 下载功能"
+        "修复注册 API 验证码标记导致 auto-login 失败",
+        "端到端测试：注册→公司录入→风险体检→报告",
+        "文书详情/编辑页面 (/governance/documents/[id])",
+        "风险报告 PDF 下载 (jspdf)"
       ],
-      "notes": "Phase 2 完成。Phase 3.3 完成（文书预览、在线编辑、保存）。Phase 4.3 完成（PDF 下载）。剩余：3.6 电子签名集成、4.5 实时风险预警。"
+      "notes": "Phase 2 完成，Phase 3.3、4.3 完成。"
+    },
+    {
+      "date": "2026-05-21",
+      "summary": "Phase 3.6 电子签名集成 + Phase 4.5 实时风险预警 → MVP 全部完成",
+      "completedTasks": [
+        "创建电子签名服务模块 (src/lib/sign.ts)",
+        "签署 API: POST sign/request, GET sign/status, POST sign/callback",
+        "文书详情页集成签署按钮 (发起签署→签署中→已签署状态流转)",
+        "创建预警引擎 (src/lib/alerts.ts): 风险/截止日/年报/签署四类预警",
+        "预警 API: GET /api/v1/risk/alerts",
+        "仪表盘集成实时预警卡片，显示评分+预警列表"
+      ],
+      "notes": "MVP 全部 5 个 Phase 完成。24/24 任务 done。所有页面通过浏览器验证，零控制台错误。"
     }
   ]
 }
