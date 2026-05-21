@@ -19,6 +19,11 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: 1001, message: "无效的签署状态" }, { status: 400 })
     }
 
+    const document = await prisma.document.findUnique({ where: { id: documentId } })
+    if (!document) {
+      return NextResponse.json({ code: 404, message: "文书不存在" }, { status: 404 })
+    }
+
     await prisma.document.update({
       where: { id: documentId },
       data: {
