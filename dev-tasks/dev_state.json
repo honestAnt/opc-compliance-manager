@@ -19,7 +19,7 @@
     },
     "phase2": {
       "name": "用户系统 - 登录、注册、引导流程",
-      "status": "in_progress",
+      "status": "completed",
       "tasks": {
         "2.1": { "name": "登录页面 (/login)", "status": "completed" },
         "2.2": { "name": "注册页面 (/register)", "status": "completed" },
@@ -34,7 +34,7 @@
       "tasks": {
         "3.1": { "name": "文书类型列表和选择页面", "status": "completed" },
         "3.2": { "name": "文书生成引擎 (Server Actions)", "status": "completed" },
-        "3.3": { "name": "文书预览和在线编辑页面", "status": "pending" },
+        "3.3": { "name": "文书预览和在线编辑页面", "status": "completed" },
         "3.4": { "name": "文书列表和管理页面", "status": "completed" },
         "3.5": { "name": "公司治理日历页面", "status": "completed" },
         "3.6": { "name": "电子签名集成 (法大大 API)", "status": "pending" }
@@ -46,7 +46,7 @@
       "tasks": {
         "4.1": { "name": "风险体检问卷和评分算法", "status": "completed" },
         "4.2": { "name": "风险仪表盘页面 (/risk/dashboard)", "status": "completed" },
-        "4.3": { "name": "风险报告生成 (PDF)", "status": "pending" },
+        "4.3": { "name": "风险报告生成 (PDF)", "status": "completed" },
         "4.4": { "name": "财产混同专项检测", "status": "completed" },
         "4.5": { "name": "实时风险预警系统", "status": "pending" }
       }
@@ -79,7 +79,20 @@
         "安装 @prisma/adapter-pg 并修复 Prisma 7.x 客户端初始化",
         "验证 /login, /register 页面渲染正常，零错误"
       ],
-      "notes": "Prisma 7.x 需要使用驱动适配器 (@prisma/adapter-pg) 初始化客户端，不能用空构造函数。Phase 1 全部完成，项目可正常启动运行。下一步继续 Phase 2 端到端测试（短信验证码登录注册流程）。"
+      "notes": "Prisma 7.x 需要使用驱动适配器 (@prisma/adapter-pg) 初始化客户端，不能用空构造函数。Phase 1 全部完成，项目可正常启动运行。"
+    },
+    {
+      "date": "2026-05-21",
+      "summary": "会话继续(第三次)：Phase 2 端到端测试修复 + Phase 3.3 文书预览编辑 + Phase 4.3 PDF 报告生成",
+      "completedTasks": [
+        "修复注册 API 标记验证码导致登录失败的问题",
+        "端到端测试：注册→发送验证码→自动登录→公司录入→风险体检→报告生成",
+        "创建文书详情/编辑页面 (/governance/documents/[id])",
+        "创建文书 API GET/PUT 路由",
+        "修复文书生成器 companyId 为空的问题",
+        "安装 jspdf 并实现风险报告 PDF 下载功能"
+      ],
+      "notes": "Phase 2 完成。Phase 3.3 完成（文书预览、在线编辑、保存）。Phase 4.3 完成（PDF 下载）。剩余：3.6 电子签名集成、4.5 实时风险预警。"
     }
   ]
 }

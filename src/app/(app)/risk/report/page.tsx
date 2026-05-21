@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { DownloadPDFButton } from "./_components/download-pdf-button"
 
 export default async function RiskReportPage({
   searchParams,
@@ -48,9 +49,19 @@ export default async function RiskReportPage({
     <div className="space-y-6">
       <div className="flex items-center justify-between">
         <h1 className="text-xl font-semibold text-gray-900">风险体检报告</h1>
-        <p className="text-sm text-gray-400">
-          生成时间：{new Date(report.createdAt).toLocaleString("zh-CN")}
-        </p>
+        <div className="flex items-center gap-4">
+          <DownloadPDFButton
+            data={{
+              score: report.score,
+              level: report.level,
+              createdAt: report.createdAt.toISOString(),
+              dimensionScores: dimScores,
+            }}
+          />
+          <p className="text-sm text-gray-400">
+            生成时间：{new Date(report.createdAt).toLocaleString("zh-CN")}
+          </p>
+        </div>
       </div>
 
       <div className="rounded-xl border border-gray-200 bg-white p-6">

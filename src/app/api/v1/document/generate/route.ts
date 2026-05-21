@@ -18,7 +18,19 @@ export async function POST(request: Request) {
     return NextResponse.json({ code: 401, message: "未登录" }, { status: 401 })
   }
 
-  const { companyId, typeId, fields } = await request.json()
+  const { companyId: cid, typeId, fields } = await request.json()
+
+  let companyId = cid
+  if (!companyId) {
+    const company = await prisma.company.findFirst({
+      where: { userId: session.user.id },
+      orderBy: { createdAt: "desc" },
+    })
+    if (!company) {
+      return NextResponse.json({ code: 1004, message: "请先添加公司" }, { status: 400 })
+    }
+    companyId = company.id
+  }
 
   if (!companyId || !typeId || !fields) {
     return NextResponse.json({ code: 1001, message: "参数不完整" }, { status: 400 })

@@ -21,11 +21,20 @@ export function DocumentGenerator() {
   const [content, setContent] = useState("")
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState("")
+  const [companyId, setCompanyId] = useState("")
 
   useEffect(() => {
     fetch("/api/v1/document/types")
       .then((r) => r.json())
       .then((d) => { if (d.code === 0) setDocTypes(d.data) })
+      .catch(() => {})
+    fetch("/api/v1/company/list")
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.code === 0 && d.data?.list?.length > 0) {
+          setCompanyId(d.data.list[0].id)
+        }
+      })
       .catch(() => {})
   }, [])
 
@@ -42,7 +51,7 @@ export function DocumentGenerator() {
       const res = await fetch("/api/v1/document/generate", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ companyId: "", typeId: selectedType?.typeId, fields }),
+        body: JSON.stringify({ companyId, typeId: selectedType?.typeId, fields }),
       })
       const data = await res.json()
       if (data.code === 0) {

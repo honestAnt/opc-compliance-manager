@@ -29,11 +29,6 @@ export async function POST(request: Request) {
       return NextResponse.json({ code: 1003, message: "验证码错误或已过期" }, { status: 400 })
     }
 
-    await prisma.verificationCode.update({
-      where: { id: verificationCode.id },
-      data: { used: true },
-    })
-
     const hashedPassword = await bcrypt.hash(password, 10)
 
     const user = await prisma.user.create({
