@@ -1,0 +1,85 @@
+{
+  "project": "OPC 一站式合规管家",
+  "version": "1.0.0-MVP",
+  "startDate": "2026-05-21",
+  "lastUpdated": "2026-05-21",
+  "phases": {
+    "phase1": {
+      "name": "项目基础 - Prisma, Auth, Layout",
+      "status": "completed",
+      "startDate": "2026-05-21",
+      "tasks": {
+        "1.1": { "name": "安装核心依赖 (Prisma, NextAuth.js, shadcn/ui, Zod 等)", "status": "completed" },
+        "1.2": { "name": "配置 Prisma Schema 和数据库迁移", "status": "completed" },
+        "1.3": { "name": "配置 NextAuth.js v5 认证", "status": "completed" },
+        "1.4": { "name": "搭建 Docker Compose 开发环境", "status": "completed" },
+        "1.5": { "name": "创建 app layout (侧边栏+顶栏+主内容区)", "status": "completed" },
+        "1.6": { "name": "配置 S3 文件存储 (MinIO 本地)", "status": "completed" }
+      }
+    },
+    "phase2": {
+      "name": "用户系统 - 登录、注册、引导流程",
+      "status": "in_progress",
+      "tasks": {
+        "2.1": { "name": "登录页面 (/login)", "status": "completed" },
+        "2.2": { "name": "注册页面 (/register)", "status": "completed" },
+        "2.3": { "name": "公司信息录入页 (/onboarding/company)", "status": "completed" },
+        "2.4": { "name": "首次风险体检页 (/onboarding/risk-check)", "status": "completed" },
+        "2.5": { "name": "个人中心页面 (/profile)", "status": "completed" }
+      }
+    },
+    "phase3": {
+      "name": "公司治理自动化 - 文书生成与日历",
+      "status": "in_progress",
+      "tasks": {
+        "3.1": { "name": "文书类型列表和选择页面", "status": "completed" },
+        "3.2": { "name": "文书生成引擎 (Server Actions)", "status": "completed" },
+        "3.3": { "name": "文书预览和在线编辑页面", "status": "pending" },
+        "3.4": { "name": "文书列表和管理页面", "status": "completed" },
+        "3.5": { "name": "公司治理日历页面", "status": "completed" },
+        "3.6": { "name": "电子签名集成 (法大大 API)", "status": "pending" }
+      }
+    },
+    "phase4": {
+      "name": "法律风险体检 - 检测、仪表盘、报告",
+      "status": "in_progress",
+      "tasks": {
+        "4.1": { "name": "风险体检问卷和评分算法", "status": "completed" },
+        "4.2": { "name": "风险仪表盘页面 (/risk/dashboard)", "status": "completed" },
+        "4.3": { "name": "风险报告生成 (PDF)", "status": "pending" },
+        "4.4": { "name": "财产混同专项检测", "status": "completed" },
+        "4.5": { "name": "实时风险预警系统", "status": "pending" }
+      }
+    },
+    "phase5": {
+      "name": "工商税务与电子档案",
+      "status": "in_progress",
+      "tasks": {
+        "5.1": { "name": "首页仪表盘 (/dashboard)", "status": "completed" },
+        "5.2": { "name": "工商年报管理页面", "status": "completed" },
+        "5.3": { "name": "税务合规助手页面", "status": "completed" },
+        "5.4": { "name": "电子档案库页面 (/archive/library)", "status": "completed" },
+        "5.5": { "name": "文件上传 (S3 预签名 URL)", "status": "completed" }
+      }
+    }
+  },
+  "dailyLog": [
+    {
+      "date": "2026-05-21",
+      "summary": "会话开始：完成项目设计文档阅读，创建开发任务计划，开始 Phase 1 实施",
+      "completedTasks": [],
+      "notes": "设计文档发现 UI 框架冲突：技术设计文档使用 Ant Design 5 + Vue Router，技术栈文档(修订版)使用 shadcn/ui + Next.js。以技术栈文档(修订版)为准。"
+    },
+    {
+      "date": "2026-05-21",
+      "summary": "会话继续(第二次)：评估项目状态，修复配置，完成 Phase 1 全部任务",
+      "completedTasks": [
+        "修复 .env DATABASE_URL",
+        "运行 prisma db push 同步数据库",
+        "安装 @prisma/adapter-pg 并修复 Prisma 7.x 客户端初始化",
+        "验证 /login, /register 页面渲染正常，零错误"
+      ],
+      "notes": "Prisma 7.x 需要使用驱动适配器 (@prisma/adapter-pg) 初始化客户端，不能用空构造函数。Phase 1 全部完成，项目可正常启动运行。下一步继续 Phase 2 端到端测试（短信验证码登录注册流程）。"
+    }
+  ]
+}
