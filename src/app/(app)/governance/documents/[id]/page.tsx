@@ -15,6 +15,25 @@ interface Document {
   updatedAt: string
 }
 
+function stripHtml(html: string): string {
+  return html
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/p>/gi, "\n")
+    .replace(/<\/h[1-6]>/gi, "\n")
+    .replace(/<\/div>/gi, "\n")
+    .replace(/<\/li>/gi, "\n")
+    .replace(/<[^>]*>/g, "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&amp;/g, "&")
+    .split("\n")
+    .map((l) => l.trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+}
+
 export default function DocumentDetailPage() {
   const { id } = useParams<{ id: string }>()
   const router = useRouter()
@@ -31,7 +50,7 @@ export default function DocumentDetailPage() {
       const data = await res.json()
       if (data.code === 0) {
         setDocument(data.data)
-        setContent(data.data.content)
+        setContent(stripHtml(data.data.content))
       }
     } catch {
       setError("加载文书失败")
@@ -149,17 +168,12 @@ export default function DocumentDetailPage() {
               value={content}
               onChange={(e) => setContent(e.target.value)}
               className="min-h-[500px] w-full rounded-lg border border-gray-200 p-4 font-mono text-sm leading-relaxed outline-none focus:border-[#165DFF] focus:ring-1 focus:ring-[#165DFF]"
-              placeholder="输入 HTML 内容..."
+              placeholder="编辑文书内容..."
             />
           ) : (
-            <div className="flex gap-6">
-              <div className="flex-1">
-                <div
-                  className="prose prose-sm max-w-none rounded-lg border border-gray-100 p-6 leading-relaxed"
-                  dangerouslySetInnerHTML={{ __html: document.content }}
-                />
-              </div>
-            </div>
+            <pre className="max-w-none whitespace-pre-wrap rounded-lg border border-gray-100 bg-white p-8 font-sans text-sm leading-relaxed text-gray-900">
+              {stripHtml(document.content)}
+            </pre>
           )}
         </div>
       </div>

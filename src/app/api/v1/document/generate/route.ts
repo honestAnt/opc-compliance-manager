@@ -3,9 +3,44 @@ import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
 
 const TEMPLATES: Record<number, (fields: Record<string, string>, company: { name: string; legalPerson: string }) => string> = {
-  1: (f, c) => `<div><h2>${c.name}</h2><h3>股东决定</h3><p>${f.date || "____年__月__日"}，${c.name}（以下简称"公司"）股东${c.legalPerson}作出如下决定：</p><p>${f.decisionContent || "______________________________"}</p><p>股东签字：____________</p><p>日期：${f.date || "____年__月__日"}</p></div>`,
-  2: (f, c) => `<div><h2>股东借款协议</h2><p>出借人：${c.legalPerson}</p><p>借款人：${c.name}</p><p>借款金额：人民币 ${f.amount || "______"} 元</p><p>借款期限：${f.term || "______"} 个月</p><p>年利率：${f.interestRate || "______"} %</p><p>本协议旨在明确双方权利义务，确保资金往来合法合规，证明公司财产与股东个人财产相互独立。</p><p>出借人签字：____________</p><p>借款人盖章：____________</p><p>日期：${f.date || "____年__月__日"}</p></div>`,
-  3: (f, c) => `<div><h2>${c.name}</h2><h3>分红决议</h3><p>${f.date || "____年__月__日"}，股东${c.legalPerson}就${f.year || "______"}年度利润分配作出如下决议：</p><p>分红金额：人民币 ${f.amount || "______"} 元</p><p>股东签字：____________</p><p>日期：${f.date || "____年__月__日"}</p></div>`,
+  1: (f, c) => [
+    c.name,
+    "",
+    "股东决定",
+    "",
+    `${f.date || "____年__月__日"}，${c.name}（以下简称"公司"）股东${c.legalPerson}作出如下决定：`,
+    "",
+    f.decisionContent || "______________________________",
+    "",
+    "股东签字：____________",
+    `日期：${f.date || "____年__月__日"}`,
+  ].join("\n"),
+  2: (f, c) => [
+    "股东借款协议",
+    "",
+    `出借人：${c.legalPerson}`,
+    `借款人：${c.name}`,
+    `借款金额：人民币 ${f.amount || "______"} 元`,
+    `借款期限：${f.term || "______"} 个月`,
+    `年利率：${f.interestRate || "______"} %`,
+    "",
+    "本协议旨在明确双方权利义务，确保资金往来合法合规，证明公司财产与股东个人财产相互独立。",
+    "",
+    "出借人签字：____________",
+    "借款人盖章：____________",
+    `日期：${f.date || "____年__月__日"}`,
+  ].join("\n"),
+  3: (f, c) => [
+    c.name,
+    "",
+    "分红决议",
+    "",
+    `${f.date || "____年__月__日"}，股东${c.legalPerson}就${f.year || "______"}年度利润分配作出如下决议：`,
+    `分红金额：人民币 ${f.amount || "______"} 元`,
+    "",
+    "股东签字：____________",
+    `日期：${f.date || "____年__月__日"}`,
+  ].join("\n"),
 }
 
 const DOC_NAMES: Record<number, string> = {
@@ -48,7 +83,7 @@ export async function POST(request: Request) {
   if (templateFn) {
     content = templateFn(fields, { name: company.name, legalPerson: company.legalPerson })
   } else {
-    content = `<div><h2>${DOC_NAMES[typeId as number] || "法律文书"}</h2><p>${company.name}</p><p>生成日期：${new Date().toLocaleDateString("zh-CN")}</p></div>`
+    content = `${DOC_NAMES[typeId as number] || "法律文书"}\n\n${company.name}\n\n生成日期：${new Date().toLocaleDateString("zh-CN")}`
   }
 
   const doc = await prisma.document.create({

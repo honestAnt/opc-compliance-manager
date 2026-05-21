@@ -135,10 +135,9 @@ export function DocumentGenerator() {
               </button>
             </div>
           </div>
-          <div
-            className="prose prose-sm max-w-none rounded-lg border bg-gray-50 p-6"
-            dangerouslySetInnerHTML={{ __html: content }}
-          />
+          <pre className="max-w-none whitespace-pre-wrap rounded-lg border bg-gray-50 p-8 font-sans text-sm leading-relaxed text-gray-900">
+            {content}
+          </pre>
         </div>
       )}
     </div>
