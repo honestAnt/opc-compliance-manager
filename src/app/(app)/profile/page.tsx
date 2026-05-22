@@ -1,5 +1,6 @@
 import { auth } from "@/lib/auth"
 import { prisma } from "@/lib/prisma"
+import { UpgradeButton } from "./_components/upgrade-button"
 
 export default async function ProfilePage() {
   const session = await auth()
@@ -52,9 +53,7 @@ export default async function ProfilePage() {
               </p>
             )}
           </div>
-          <button className="rounded-lg bg-[#FF7D00] px-4 py-2 text-sm font-medium text-white hover:bg-orange-600">
-            升级套餐
-          </button>
+          <UpgradeButton currentPlan={subscription?.plan || "free"} />
         </div>
       </div>
 

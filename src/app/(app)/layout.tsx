@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { PlanBadge } from "./_components/plan-badge"
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -20,12 +21,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
         </nav>
 
         <div className="border-t border-gray-200 p-3">
-          <div className="mb-2 rounded bg-blue-50 px-3 py-2 text-xs">
-            <span className="font-medium text-[#165DFF]">免费版</span>
-            <Link href="/profile" className="ml-2 text-gray-500 hover:text-[#165DFF]">
-              升级 »
-            </Link>
-          </div>
+          <PlanBadge />
           <Link
             href="/profile"
             className="flex items-center gap-2 rounded px-3 py-2 text-sm text-gray-600 hover:bg-gray-50"
