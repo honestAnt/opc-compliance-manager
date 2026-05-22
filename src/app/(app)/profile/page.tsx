@@ -12,11 +12,6 @@ export default async function ProfilePage() {
     ? await prisma.subscription.findUnique({ where: { userId: user.id } })
     : null
 
-  const planLabel = !subscription ? "免费版" :
-    subscription.plan === "free" ? "免费版" :
-    subscription.plan === "basic" ? "基础版" :
-    subscription.plan === "professional" ? "专业版" : "企业版"
-
   return (
     <div className="space-y-6">
       <h1 className="text-xl font-semibold text-gray-900">个人中心</h1>
@@ -43,18 +38,12 @@ export default async function ProfilePage() {
 
       <div className="rounded-xl border border-gray-200 bg-white p-6">
         <h3 className="mb-4 font-medium text-gray-900">订阅管理</h3>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="text-sm text-gray-500">当前套餐</p>
-            <p className="mt-1 text-lg font-semibold text-[#165DFF]">{planLabel}</p>
-            {subscription?.expireTime && (
-              <p className="text-xs text-gray-400">
-                到期时间：{new Date(subscription.expireTime).toLocaleDateString("zh-CN")}
-              </p>
-            )}
-          </div>
-          <UpgradeButton currentPlan={subscription?.plan || "free"} />
-        </div>
+        <UpgradeButton currentPlan={subscription?.plan || "free"} />
+        {subscription?.expireTime && (
+          <p className="mt-3 text-xs text-gray-400">
+            到期时间：{new Date(subscription.expireTime).toLocaleDateString("zh-CN")}
+          </p>
+        )}
       </div>
 
       <div className="rounded-xl border border-gray-200 bg-white p-6">
